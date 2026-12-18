@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #EBE9E1;
+  --color-porcelain: #F7F5EE;
+  --color-surface: #FFFFFF;
+  --color-hairline: #D6D0C2;
+  --color-ink: #1E1916;
+  --color-ink-muted: #574C44;
+  --color-vermilion: #E43D12;
+  --color-vermilion-text: #A82705;
+  --color-vermilion-hover: #C5320D;
+  --color-burgundy: #892243;
+  --color-raspberry: #A12C52;
+  --color-blush: #FFA2B6;
+  --color-marigold: #EFB11D;
+  --color-obsidian-stage: #181110;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #EBE9E1;
+    color: #1E1916;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid #892243;
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbars cleanly where custom scroll affordances are rendered */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes editorialRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorialScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.editorial-rise {
+  animation: editorialRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.editorial-rise-delayed {
+  animation: editorialRise 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.editorial-scale {
+  animation: editorialScale 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes guideSceneIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.guide-scene-in {
+  animation: guideSceneIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, nav, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .print-report-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .print-report-sheet {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  .print-report-body {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
